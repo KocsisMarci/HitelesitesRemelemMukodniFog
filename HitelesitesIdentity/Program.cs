@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace HitelesitesIdentity
 {
     public class Program
@@ -5,6 +7,12 @@ namespace HitelesitesIdentity
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<HitelesitesRemelemMukodniFog.Models.HitelesitContext>(options =>
+    options.UseMySQL(
+        builder.Configuration.GetConnectionString("HitelesitConnection") // vagy ahogy az appsettings.json-ban hívják
+    ));
+
 
             builder.Services.AddIdentityServer(options =>
             {

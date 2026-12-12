@@ -7,7 +7,7 @@ namespace HitelesitesRemelemMukodniFog.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(Roles ="Admin")]
+    [Authorize(Roles ="Admin")]
     public class UserController : ControllerBase
     {
 
@@ -19,9 +19,9 @@ namespace HitelesitesRemelemMukodniFog.Controllers
         }
 
 
-        [HttpGet("GetAlluser")]
+        [HttpGet("GetAll")]
 
-        public async Task<IActionResult> GetAllUser()
+        public async Task<IActionResult> GetAll()
         {
             try
             {
